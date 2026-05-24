@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Evidencias del Curso</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ===== RESET & BASE ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg-start: #0f0c29;
+      --bg-mid: #302b63;
+      --bg-end: #24243e;
+      --surface: rgba(255, 255, 255, 0.07);
+      --surface-hover: rgba(255, 255, 255, 0.12);
+      --surface-card: rgba(255, 255, 255, 0.05);
+      --border: rgba(255, 255, 255, 0.12);
+      --border-focus: rgba(139, 92, 246, 0.7);
+      --accent: #8b5cf6;
+      --accent-light: #a78bfa;
+      --accent-glow: rgba(139, 92, 246, 0.3);
+      --accent2: #06b6d4;
+      --accent2-light: #67e8f9;
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --danger: #f43f5e;
+      --danger-bg: rgba(244, 63, 94, 0.15);
+      --success: #10b981;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --radius-xl: 24px;
+      --shadow-card: 0 4px 24px rgba(0, 0, 0, 0.3), 0 1px 4px rgba(0, 0, 0, 0.2);
+      --shadow-btn: 0 4px 16px rgba(139, 92, 246, 0.4);
+      --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, sans-serif;
+      background: linear-gradient(135deg, var(--bg-start), var(--bg-mid), var(--bg-end));
+      background-attachment: fixed;
+      min-height: 100vh;
+      color: var(--text-primary);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ===== PARTÍCULAS DE FONDO (decorativas) ===== */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(139, 92, 246, 0.12) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(6, 182, 212, 0.08) 0%, transparent 50%),
+        radial-gradient(circle at 50% 50%, rgba(139, 92, 246, 0.04) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ===== LAYOUT PRINCIPAL ===== */
+    .page-wrapper {
+      position: relative;
+      z-index: 1;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 4rem;
+    }
+
+    /* ===== ENCABEZADO ===== */
+    .hero {
+      text-align: center;
+      padding: 3.5rem 1rem 2.5rem;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(139, 92, 246, 0.15);
+      border: 1px solid rgba(139, 92, 246, 0.35);
+      border-radius: 100px;
+      padding: 6px 16px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-light);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-badge::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent-light);
+      animation: pulse-dot 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.7); }
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #f1f5f9 0%, var(--accent-light) 50%, var(--accent2-light) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 1rem;
+      line-height: 1.15;
+    }
+
+    .hero p {
+      font-size: clamp(0.9rem, 2vw, 1.05rem);
+      color: var(--text-secondary);
+      max-width: 520px;
+      margin: 0 auto 0.5rem;
+      font-weight: 400;
+    }
+
+    .hero-line {
+      width: 60px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      border-radius: 100px;
+      margin: 1.5rem auto 0;
+    }
+
+    /* ===== CONTADOR DE EVIDENCIAS ===== */
+    .stats-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 2rem;
+      padding: 1rem 1.5rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      margin-bottom: 2.5rem;
+      backdrop-filter: blur(10px);
+    }
+
+    .stat-item {
+      text-align: center;
+    }
+
+    .stat-num {
+      display: block;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--accent-light);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      font-weight: 500;
+    }
+
+    .stat-divider {
+      width: 1px;
+      height: 36px;
+      background: var(--border);
+    }
+
+    /* ===== FORMULARIO ===== */
+    .form-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 2rem;
+      margin-bottom: 2.5rem;
+      backdrop-filter: blur(16px);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .form-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2), var(--accent));
+      background-size: 200%;
+      animation: shimmer 3s linear infinite;
+    }
+
+    @keyframes shimmer {
+      0% { background-position: 0% center; }
+      100% { background-position: 200% center; }
+    }
+
+    .form-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .form-title-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: var(--radius-sm);
+      background: rgba(139, 92, 246, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    @media (max-width: 600px) {
+      .form-grid { grid-template-columns: 1fr; }
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    input[type="text"],
+    textarea {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 0.75rem 1rem;
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.93rem;
+      transition: var(--transition);
+      outline: none;
+      width: 100%;
+      resize: none;
+    }
+
+    input[type="text"]::placeholder,
+    textarea::placeholder {
+      color: var(--text-muted);
+    }
+
+    input[type="text"]:focus,
+    textarea:focus {
+      border-color: var(--border-focus);
+      background: rgba(139, 92, 246, 0.08);
+      box-shadow: 0 0 0 3px var(--accent-glow);
+    }
+
+    textarea { min-height: 90px; }
+
+    /* ===== ZONA DE SUBIDA DE IMAGEN ===== */
+    .upload-zone {
+      border: 2px dashed rgba(139, 92, 246, 0.4);
+      border-radius: var(--radius-lg);
+      padding: 2rem 1rem;
+      text-align: center;
+      cursor: pointer;
+      transition: var(--transition);
+      position: relative;
+      background: rgba(139, 92, 246, 0.04);
+    }
+
+    .upload-zone:hover, .upload-zone.drag-over {
+      border-color: var(--accent-light);
+      background: rgba(139, 92, 246, 0.1);
+    }
+
+    .upload-zone input[type="file"] {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer;
+      width: 100%;
+      height: 100%;
+    }
+
+    .upload-icon {
+      font-size: 2.2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .upload-label-main {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--accent-light);
+      display: block;
+    }
+
+    .upload-label-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      display: block;
+      margin-top: 4px;
+    }
+
+    .upload-preview {
+      display: none;
+      margin-top: 1rem;
+      position: relative;
+    }
+
+    .upload-preview img {
+      max-height: 160px;
+      border-radius: var(--radius-md);
+      object-fit: cover;
+      width: 100%;
+    }
+
+    .upload-preview-label {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--success);
+      margin-top: 0.4rem;
+      font-weight: 500;
+    }
+
+    /* ===== BOTÓN PRINCIPAL ===== */
+    .btn-add {
+      width: 100%;
+      margin-top: 1.25rem;
+      padding: 0.85rem 2rem;
+      background: linear-gradient(135deg, var(--accent), #7c3aed);
+      border: none;
+      border-radius: var(--radius-md);
+      color: white;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      box-shadow: var(--shadow-btn);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      letter-spacing: 0.01em;
+    }
+
+    .btn-add:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(139, 92, 246, 0.5);
+    }
+
+    .btn-add:active {
+      transform: translateY(0);
+    }
+
+    .btn-add:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* ===== SECCIÓN DE GALERÍA ===== */
+    .gallery-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.25rem;
+    }
+
+    .gallery-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .gallery-count {
+      font-size: 0.78rem;
+      background: rgba(139, 92, 246, 0.15);
+      color: var(--accent-light);
+      border: 1px solid rgba(139, 92, 246, 0.3);
+      border-radius: 100px;
+      padding: 3px 12px;
+      font-weight: 600;
+    }
+
+    /* ===== ESTADO VACÍO ===== */
+    .empty-state {
+      text-align: center;
+      padding: 3.5rem 2rem;
+      background: var(--surface-card);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius-xl);
+    }
+
+    .empty-icon {
+      font-size: 3rem;
+      opacity: 0.4;
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    .empty-state h3 {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 0.5rem;
+    }
+
+    .empty-state p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      max-width: 320px;
+      margin: 0 auto;
+    }
+
+    /* ===== GRID DE EVIDENCIAS ===== */
+    .evidence-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.25rem;
+    }
+
+    /* ===== TARJETA DE EVIDENCIA ===== */
+    .evidence-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      transition: var(--transition);
+      backdrop-filter: blur(12px);
+      animation: card-enter 0.5s cubic-bezier(0.4, 0, 0.2, 1) both;
+      position: relative;
+    }
+
+    @keyframes card-enter {
+      from { opacity: 0; transform: translateY(20px) scale(0.97); }
+      to   { opacity: 1; transform: translateY(0)    scale(1); }
+    }
+
+    .evidence-card:hover {
+      border-color: rgba(139, 92, 246, 0.4);
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-card), 0 0 0 1px rgba(139, 92, 246, 0.15);
+    }
+
+    .card-img-wrap {
+      position: relative;
+      width: 100%;
+      height: 180px;
+      overflow: hidden;
+      background: rgba(0,0,0,0.3);
+    }
+
+    .card-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .evidence-card:hover .card-img-wrap img {
+      transform: scale(1.05);
+    }
+
+    /* Badge del número de paso */
+    .step-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: linear-gradient(135deg, var(--accent), #7c3aed);
+      color: white;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 100px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      box-shadow: 0 2px 8px rgba(139, 92, 246, 0.5);
+    }
+
+    /* Botón eliminar */
+    .btn-delete {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: rgba(244, 63, 94, 0.2);
+      border: 1px solid rgba(244, 63, 94, 0.4);
+      color: #fb7185;
+      font-size: 0.85rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition);
+      opacity: 0;
+      backdrop-filter: blur(8px);
+    }
+
+    .evidence-card:hover .btn-delete {
+      opacity: 1;
+    }
+
+    .btn-delete:hover {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: white;
+      transform: scale(1.1);
+    }
+
+    .card-body {
+      padding: 1rem 1.1rem 1.15rem;
+    }
+
+    .card-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 0.4rem;
+      line-height: 1.3;
+      /* Limitar a 2 líneas */
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .card-desc {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.65rem 1.1rem;
+      border-top: 1px solid var(--border);
+      background: rgba(0,0,0,0.1);
+    }
+
+    .card-date {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .card-chip {
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--accent2-light);
+      background: rgba(6, 182, 212, 0.1);
+      border: 1px solid rgba(6, 182, 212, 0.25);
+      padding: 2px 8px;
+      border-radius: 100px;
+    }
+
+    /* ===== TOAST DE CONFIRMACIÓN ===== */
+    .toast {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      color: #6ee7b7;
+      padding: 0.75rem 1.25rem;
+      border-radius: var(--radius-md);
+      font-size: 0.85rem;
+      font-weight: 500;
+      backdrop-filter: blur(16px);
+      z-index: 9999;
+      transform: translateY(20px);
+      opacity: 0;
+      transition: var(--transition);
+      pointer-events: none;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    /* ===== MODAL DE CONFIRMACIÓN DE BORRADO ===== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(4px);
+      z-index: 9998;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #1e1b3a;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 2rem;
+      max-width: 380px;
+      width: 100%;
+      text-align: center;
+      animation: modal-pop 0.2s ease both;
+    }
+
+    @keyframes modal-pop {
+      from { transform: scale(0.9); opacity: 0; }
+      to   { transform: scale(1);   opacity: 1; }
+    }
+
+    .modal-icon {
+      font-size: 2.5rem;
+      display: block;
+      margin-bottom: 0.75rem;
+    }
+
+    .modal-box h3 {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .modal-box p {
+      font-size: 0.83rem;
+      color: var(--text-secondary);
+      margin-bottom: 1.5rem;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 0.75rem;
+    }
+
+    .btn-cancel {
+      flex: 1;
+      padding: 0.7rem;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-secondary);
+      border-radius: var(--radius-md);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .btn-cancel:hover {
+      background: var(--surface-hover);
+      color: var(--text-primary);
+    }
+
+    .btn-confirm-delete {
+      flex: 1;
+      padding: 0.7rem;
+      border: 1px solid rgba(244, 63, 94, 0.4);
+      background: var(--danger-bg);
+      color: #fb7185;
+      border-radius: var(--radius-md);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .btn-confirm-delete:hover {
+      background: var(--danger);
+      color: white;
+      border-color: var(--danger);
+    }
+
+    /* ===== PIE DE PÁGINA ===== */
+    .footer {
+      text-align: center;
+      margin-top: 3rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .footer p {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .footer span {
+      color: var(--accent-light);
+    }
+
+    /* ===== RESPONSIVO MÓVIL ===== */
+    @media (max-width: 480px) {
+      .stats-bar { gap: 1rem; }
+      .stat-num  { font-size: 1.3rem; }
+      .evidence-grid { grid-template-columns: 1fr; }
+      .form-section { padding: 1.25rem; }
+      .hero { padding: 2rem 0.5rem 1.5rem; }
+      .toast { left: 1rem; right: 1rem; bottom: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===== TOAST ===== -->
+<div class="toast" id="toast"></div>
+
+<!-- ===== MODAL DE CONFIRMACIÓN ===== -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal-box">
+    <span class="modal-icon">🗑️</span>
+    <h3>¿Eliminar evidencia?</h3>
+    <p>Esta acción no se puede deshacer. La evidencia será eliminada permanentemente.</p>
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeModal()">Cancelar</button>
+      <button class="btn-confirm-delete" onclick="confirmDelete()">Sí, eliminar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== CONTENIDO PRINCIPAL ===== -->
+<div class="page-wrapper">
+
+  <!-- ENCABEZADO -->
+  <header class="hero">
+    <span class="hero-badge">📋 Portafolio de Evidencias</span>
+    <h1>Evidencias del Curso</h1>
+    <p>Registro visual organizado de los pasos realizados durante la actividad</p>
+    <div class="hero-line"></div>
+  </header>
+
+  <!-- ESTADÍSTICAS -->
+  <div class="stats-bar" id="statsBar">
+    <div class="stat-item">
+      <span class="stat-num" id="totalCount">0</span>
+      <span class="stat-label">Evidencias</span>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item">
+      <span class="stat-num" id="lastStep">—</span>
+      <span class="stat-label">Último paso</span>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item">
+      <span class="stat-num" id="todayCount">0</span>
+      <span class="stat-label">Hoy</span>
+    </div>
+  </div>
+
+  <!-- FORMULARIO -->
+  <section class="form-section">
+    <h2 class="form-title">
+      <span class="form-title-icon">➕</span>
+      Agregar nueva evidencia
+    </h2>
+
+    <div class="form-group full">
+      <label>Imagen de la evidencia</label>
+      <div class="upload-zone" id="uploadZone">
+        <input type="file" id="imgInput" accept="image/*" onchange="previewImage(event)" />
+        <div class="upload-icon">📷</div>
+        <span class="upload-label-main">Haz clic o arrastra una imagen aquí</span>
+        <span class="upload-label-sub">PNG, JPG, WEBP · Máx. 10 MB</span>
+        <div class="upload-preview" id="uploadPreview">
+          <img id="previewImg" src="" alt="Vista previa" />
+          <span class="upload-preview-label">✅ Imagen seleccionada</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-grid" style="margin-top: 1rem;">
+      <div class="form-group">
+        <label for="titleInput">Título de la evidencia</label>
+        <input type="text" id="titleInput" placeholder="Ej. Instalación del entorno" maxlength="80" />
+      </div>
+
+      <div class="form-group">
+        <label for="stepInput">Número de paso</label>
+        <input type="text" id="stepInput" placeholder="Ej. Paso 1" maxlength="20" />
+      </div>
+
+      <div class="form-group full">
+        <label for="descInput">Descripción breve</label>
+        <textarea id="descInput" placeholder="Describe brevemente lo que se realizó en este paso..." maxlength="300"></textarea>
+      </div>
+    </div>
+
+    <button class="btn-add" onclick="addEvidence()">
+      <span>✦</span> Agregar evidencia
+    </button>
+  </section>
+
+  <!-- GALERÍA -->
+  <section>
+    <div class="gallery-header">
+      <h2 class="gallery-title">📁 Galería de evidencias</h2>
+      <span class="gallery-count" id="galleryCount">0 registros</span>
+    </div>
+
+    <div id="emptyState" class="empty-state">
+      <span class="empty-icon">🖼️</span>
+      <h3>Aún no has agregado evidencias</h3>
+      <p>Sube tu primera imagen para comenzar a registrar los pasos de tu actividad.</p>
+    </div>
+
+    <div class="evidence-grid" id="evidenceGrid"></div>
+  </section>
+
+  <!-- PIE DE PÁGINA -->
+  <footer class="footer">
+    <p>Evidencias guardadas localmente en tu dispositivo · <span>Portafolio Académico</span></p>
+  </footer>
+
+</div>
+
+<script>
+  // ===== ESTADO GLOBAL =====
+  let evidences = [];          // arreglo en memoria
+  let pendingDeleteId = null;  // ID pendiente de borrar
+  let previewDataUrl = null;   // base64 de la imagen seleccionada
+
+  const STORAGE_KEY = 'course_evidences_v1';
+
+  // ===== INICIALIZACIÓN =====
+  function init() {
+    const stored = localStorage.getItem(STORAGE_KEY);
+    if (stored) {
+      try { evidences = JSON.parse(stored); } catch { evidences = []; }
+    }
+    renderAll();
+  }
+
+  // ===== GUARDAR EN LOCALSTORAGE =====
+  function save() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(evidences));
+  }
+
+  // ===== VISTA PREVIA DE IMAGEN =====
+  function previewImage(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+
+    if (file.size > 10 * 1024 * 1024) {
+      showToast('⚠️ La imagen supera 10 MB. Elige una más pequeña.', 'warn');
+      return;
+    }
+
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      previewDataUrl = e.target.result;
+      const preview = document.getElementById('uploadPreview');
+      const previewImg = document.getElementById('previewImg');
+      previewImg.src = previewDataUrl;
+      preview.style.display = 'block';
+    };
+    reader.readAsDataURL(file);
+  }
+
+  // ===== AGREGAR EVIDENCIA =====
+  function addEvidence() {
+    const title   = document.getElementById('titleInput').value.trim();
+    const step    = document.getElementById('stepInput').value.trim();
+    const desc    = document.getElementById('descInput').value.trim();
+
+    // Validaciones básicas
+    if (!previewDataUrl) { showToast('📷 Por favor selecciona una imagen.'); return; }
+    if (!title)          { showToast('✏️ Escribe un título para la evidencia.'); return; }
+
+    const evidence = {
+      id:    Date.now(),
+      img:   previewDataUrl,
+      title,
+      step:  step || `Paso ${evidences.length + 1}`,
+      desc:  desc || '',
+      date:  new Date().toLocaleDateString('es-CO', { day: '2-digit', month: 'short', year: 'numeric' })
+    };
+
+    evidences.unshift(evidence); // agrega al inicio
+    save();
+    resetForm();
+    renderAll();
+    showToast('✅ Evidencia agregada correctamente');
+
+    // Scroll suave hacia la galería
+    setTimeout(() => {
+      document.getElementById('evidenceGrid').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 200);
+  }
+
+  // ===== LIMPIAR FORMULARIO =====
+  function resetForm() {
+    document.getElementById('titleInput').value = '';
+    document.getElementById('stepInput').value  = '';
+    document.getElementById('descInput').value  = '';
+    document.getElementById('imgInput').value   = '';
+    document.getElementById('uploadPreview').style.display = 'none';
+    previewDataUrl = null;
+  }
+
+  // ===== RENDERIZAR TODO =====
+  function renderAll() {
+    renderGallery();
+    updateStats();
+  }
+
+  // ===== RENDERIZAR GALERÍA =====
+  function renderGallery() {
+    const grid  = document.getElementById('evidenceGrid');
+    const empty = document.getElementById('emptyState');
+    const count = document.getElementById('galleryCount');
+
+    count.textContent = `${evidences.length} registro${evidences.length !== 1 ? 's' : ''}`;
+
+    if (evidences.length === 0) {
+      empty.style.display = 'block';
+      grid.innerHTML = '';
+      return;
+    }
+
+    empty.style.display = 'none';
+
+    grid.innerHTML = evidences.map((ev, idx) => `
+      <div class="evidence-card" style="animation-delay: ${idx * 0.06}s">
+        <div class="card-img-wrap">
+          <img src="${ev.img}" alt="${escapeHtml(ev.title)}" loading="lazy" />
+          <span class="step-badge">${escapeHtml(ev.step)}</span>
+          <button class="btn-delete" onclick="requestDelete(${ev.id})" title="Eliminar evidencia" aria-label="Eliminar evidencia">✕</button>
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">${escapeHtml(ev.title)}</h3>
+          ${ev.desc ? `<p class="card-desc">${escapeHtml(ev.desc)}</p>` : ''}
+        </div>
+        <div class="card-footer">
+          <span class="card-date">🗓 ${ev.date}</span>
+          <span class="card-chip">Evidencia #${evidences.length - idx}</span>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  // ===== ACTUALIZAR ESTADÍSTICAS =====
+  function updateStats() {
+    const today = new Date().toLocaleDateString('es-CO', { day: '2-digit', month: 'short', year: 'numeric' });
+    const todayItems = evidences.filter(ev => ev.date === today).length;
+
+    document.getElementById('totalCount').textContent = evidences.length;
+    document.getElementById('lastStep').textContent   = evidences.length ? evidences[0].step : '—';
+    document.getElementById('todayCount').textContent = todayItems;
+  }
+
+  // ===== MODAL DE BORRADO =====
+  function requestDelete(id) {
+    pendingDeleteId = id;
+    document.getElementById('modalOverlay').classList.add('active');
+  }
+
+  function closeModal() {
+    pendingDeleteId = null;
+    document.getElementById('modalOverlay').classList.remove('active');
+  }
+
+  function confirmDelete() {
+    if (pendingDeleteId === null) return;
+    evidences = evidences.filter(ev => ev.id !== pendingDeleteId);
+    save();
+    renderAll();
+    closeModal();
+    showToast('🗑️ Evidencia eliminada');
+  }
+
+  // Cerrar modal al hacer clic en el overlay
+  document.getElementById('modalOverlay').addEventListener('click', function(e) {
+    if (e.target === this) closeModal();
+  });
+
+  // ===== TOAST =====
+  function showToast(msg) {
+    const toast = document.getElementById('toast');
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toast._timeout);
+    toast._timeout = setTimeout(() => toast.classList.remove('show'), 3000);
+  }
+
+  // ===== DRAG & DROP SOBRE LA ZONA DE SUBIDA =====
+  const zone = document.getElementById('uploadZone');
+  zone.addEventListener('dragover',  (e) => { e.preventDefault(); zone.classList.add('drag-over'); });
+  zone.addEventListener('dragleave', ()  => zone.classList.remove('drag-over'));
+  zone.addEventListener('drop', (e) => {
+    e.preventDefault();
+    zone.classList.remove('drag-over');
+    const file = e.dataTransfer.files[0];
+    if (file && file.type.startsWith('image/')) {
+      const input = document.getElementById('imgInput');
+      const dt = new DataTransfer();
+      dt.items.add(file);
+      input.files = dt.files;
+      previewImage({ target: input });
+    }
+  });
+
+  // ===== UTILIDAD: escapar HTML para evitar XSS =====
+  function escapeHtml(str) {
+    const d = document.createElement('div');
+    d.appendChild(document.createTextNode(str));
+    return d.innerHTML;
+  }
+
+  // ===== ARRANCAR =====
+  init();
+</script>
+</body>
+</html>
